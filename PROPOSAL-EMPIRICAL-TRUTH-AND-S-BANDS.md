@@ -15,7 +15,7 @@ T:non_normative|changes_no_constant_no_gate_no_mode_no_dimension_no_schema
 T:frozen_set=[11_dims+abbrevs+order,8_mode_ids,f_v5_cascade_structure,f_v5_constants_v1,JUDGE_schema]_untouched
 T:part_A=Appendix_G_entry_TRUTH-OPERATOR-1+MATURITY_line_written_under_it
 T:part_B=Appendix_F_entry_CX-010
-T:part_C=recorded_for_the_next_major_version_only
+T:part_C=collection_plan_for_empirical_round_3_recorded_for_the_next_major_version_only
 A:treating_part_C_as_proposed_for_merge⇒misread
 
 ---
@@ -65,7 +65,10 @@ weak:
   5 %.
 
 So "f_v5 agreed on 8 % and 10 %" is mostly a statement about labels that the canon itself
-records as unreliable. On the 26 events the operator confirmed himself, agreement is 46 %. That
+records as unreliable. The unreliability sits at the exact level, not the five-class level: the
+model consensus matched the operator across the five classes on 15 of 15 sampled events in
+round 1 and 8 of 9 in round 2. The five-class figure on reference labels, 0.40, is therefore
+mostly f_v5's own disagreement, and it is the figure Part A puts first. On the 26 events the operator confirmed himself, agreement is 46 %. That
 figure is not good news either: n is 26, the interval runs from 29 % to 65 %, and 14 of the 26
 are M2. It is the only figure in the record measured against the standard MODULE::MEASUREMENT
 names ("where a standard exists, the quantity is scored against that standard").
@@ -175,24 +178,104 @@ The `OPEN_COUNTEREXAMPLES` header adds `CX-010` (Part B).
   T:see=CX-010_the_bands_cannot_be_refitted_to_the_current_labels_without_losing_agreement_with_the_operator
 ```
 
-## 7. Part C — for the next major version only (not proposed for merge)
+## 7. Part C — empirical round 3, a collection plan for the next major version (not proposed for merge)
 
-What a change to STEP-4 would need before it is proposed, so that it is not decided by debate
-(Part II §6: "let data decide"):
+A change to STEP-4 is a change to the frozen set and needs a major version (Part II §5). This
+section is the plan for the round that would decide it, written before any of its data exists,
+as rounds 1 and 2 wrote their reading rules first. It is not proposed for merge into the canon;
+it is proposed as the design of round 3, to be published with that round's dataset.
 
-1. **A pre-registered round on standard labels.** At least 200 events the operator labels or
-   confirms himself, drawn before any design is chosen, with the reading rules written down
-   first as rounds 1 and 2 did. 26 events cannot choose between designs.
-2. **Candidates compared on held-out standard labels**, each against the majority baseline and
-   against the frozen f_v5:
-   - the frozen cascade with STEP-4 replaced by an ordinal model on the vector, gates kept;
-   - the frozen cascade with STEP-4 weights refitted, bands refitted;
-   - the five-class target as the output, as the operator draws the line (CX-008).
-3. **Perception and decision separated.** The same events with vectors from the operator or a
-   human labeller on a sample, so that a failure can be placed in the vector (Part II §1 anchors)
-   or in f_v5.
-4. **The gates kept as they are unless the data hit them.** STEP-1 to STEP-3 decided 7 of the 218
-   round-2 disagreements; nothing here argues for moving them.
+### 7.1 The question
+
+Does any candidate decision layer agree with the operator's own labels better than the frozen
+f_v5, out of sample, without giving any party less protection?
+
+### 7.2 What rounds 1 and 2 teach about collecting
+
+| Lesson | From | What round 3 does |
+|---|---|---|
+| The operator's time is the bottleneck | Round 2: 192 items issued, 10 answered by him, the rest delegated or left | Batches of 25, the order fixed in advance, a stopping rule that does not depend on the results (§7.7) |
+| What the collector says can move the answer | Round 2 `confirmed.jsonl` T1B-0013: he typed 3, explained the logic of 2, and confirmed 2 after the collector restated it | The operator labels blind: he sees the context and the bot's action, never a model label, a vector or the f_v5 mode. His typed answer is the label; a later clarification is recorded beside it and changes it only by his own new answer |
+| Delegated answers are not his | Round 2: 12 delegated answers, counted apart | Delegated answers are reference labels (TRUTH-OPERATOR-1) and enter no figure of this round |
+| Silence is tolerance | CX-007 `reading` | Controls enter only with an explicit label from him; silence alone labels nothing |
+| De-identification can rewrite text | Round 2 correction 1.1: 159 of 393 events rewritten | The de-identification check runs and is published before any model or person reads an event |
+| The mode set can lack the answer | CX-008 | Every item offers the eight modes, `dont_know` and `none_fits` |
+| Designs were inspired by the rounds 1 and 2 events | This proposal | The test set comes from events no one has read (§7.3) |
+
+### 7.3 The two pools
+
+**Development pool (D).** The 835 events of rounds 1 and 2 that already have vectors, minus
+those the operator has already answered. No new model calls are needed for them. Candidates may
+be designed and fitted on D, using only D's operator labels (TRUTH-OPERATOR-1).
+
+**Test pool (T).** Events from the same sources after a cutoff date set on the day this plan is
+adopted, extracted, de-identified, checked and given vectors by the round-2 pipeline before
+anyone reads them. Nothing in T is used to design or fit anything. T is opened once, at the end.
+
+### 7.4 Sample sizes
+
+| Set | n | Drawn how | Why this many |
+|---|---|---|---|
+| T, test | 250 | Uniform random from in-scope T events, seed published in advance | A paired comparison (McNemar, two-sided α = 0.05) has power ≥ 0.80 for a five-class gain of 0.15 at a discordance rate up to 0.45, and ≥ 0.81 for a gain of 0.10 at a discordance rate of 0.30 (simulation, 4000 runs); the Wilson half-width at 0.50 is ±0.062 |
+| D, fit | 150 | 100 uniform random + 50 from the events whose merged model label is M5 to M8 | M5 to M8 are 59 of the 400 in-scope events; a fit on a uniform sample would see too few of them. The 50 are used for fitting only, never for an agreement figure |
+| T, retest | 25 | 10 % of the test items, shown again at least seven days later, interleaved | The operator's agreement with himself is the ceiling no design can pass |
+| T, human vectors | 50 | The first 50 test items in the published order | See §7.6 |
+
+Total operator labels: 425. At an assumed 30 to 60 seconds per item this is 4 to 7 hours in 17
+batches of 25. The per-item time is an assumption, not a measurement; the first batch measures
+it, and if it is far off the plan is revised before the second batch and the revision is
+published.
+
+### 7.5 Candidates, fixed before T is opened
+
+| Id | Candidate | Fitted on |
+|---|---|---|
+| F0 | The frozen f_v5 | nothing |
+| F1 | f_v5 with the STEP-4 weights and bands refitted, gates and STEP-5 unchanged | D fit set |
+| F2 | f_v5 with STEP-4 replaced by an ordinal model on the eleven dimensions, gates and STEP-5 unchanged | D fit set |
+| B0 | The majority class of the D fit set | D fit set |
+| B1 | The bot's own mode, where it can be read | nothing |
+
+Each fitted candidate is frozen, its code and parameters hashed and published, before T is opened.
+A candidate added after that date is not part of round 3.
+
+### 7.6 Perception and decision separated
+
+On the 50 human-vector items a named human labeller, using the Part II §1 anchors, writes the
+eleven dimensions without seeing the model vectors or the operator's label. Each candidate is run
+on the human vector and on the model vector. If a candidate agrees with the operator on the human
+vectors and not on the model vectors, the failure is in perception and the remedy is the anchors,
+not f_v5; the reverse places it in the decision layer.
+
+### 7.7 Reading rules, fixed in advance
+
+1. **Primary figure:** five-class agreement with the operator's own labels on the 250 test
+   items, with the Wilson 95 % interval. Exact agreement and exact with M1 and M2 as one are
+   reported beside it.
+2. **A candidate passes** only if all four hold:
+   - it beats F0 by at least 0.10 five-class, by McNemar two-sided with Holm correction over F1 and F2;
+   - it beats B0;
+   - on test items the operator labelled M7 or M8, it predicts "act" (M1, M2) no more often than F0
+     does, so that no party loses protection (AMENDMENT skin_in_the_game);
+   - STEP-1 to STEP-3 are unchanged.
+3. **If no candidate passes**, the result is published as it is, the canon does not move, and
+   CX-007 and CX-010 stay open.
+4. **If one passes**, it is the evidence for a major-version proposal, filed separately, which
+   must still pass MODULE::SOURCE and the AMENDMENT rules. Round 3 itself changes nothing.
+5. **Items labelled `dont_know` or `none_fits`** are counted and reported as the outside-the-mode-set
+   rate (CX-008) and are left out of agreement figures, as in round 2.
+6. **Stopping:** collection stops when 250 test items are labelled, or after 17 batches,
+   whichever comes first. No figure on T is computed before collection stops. If fewer than 250
+   are labelled, the figures are reported with the smaller n and the power of the comparison at
+   that n.
+7. **Retest:** the operator's self-agreement on the 25 repeated items is reported first, and every
+   agreement figure is read against it.
+
+### 7.8 Publication
+
+As rounds 1 and 2: the de-identified events, every label and vector record, the operator's
+answers marked by who gave them, the frozen candidates with their hashes, the scripts, and a
+README stating any departure from this plan and why.
 
 ## 8. Amendment conformance
 
